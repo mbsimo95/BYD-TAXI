@@ -306,7 +306,7 @@ function delDay(id){if(!confirm('متأكد بغيتي تمسح هاد النه�
 function setM(k,v,n){S.maint[k]=n?num(v):v;save();render();toast('تحفظ ✅')}
 function badge(n,lim){if(n===null)return '<span class="muted">ماكاينش تاريخ</span>';if(n<0)return `<b class="neg">سالا هادي ${-n} يوم</b>`;if(n<=lim)return `<b class="amb">⚠️ باقي ${n} يوم</b>`;return `<b class="pos">✅ ساري — باقي ${n} يوم</b>`}
 function vMaint(){const M=S.maint,rem=num(M.oilLast)+num(M.oilEvery)-num(M.km),ii=instInfo(),ni=(k,v)=>`<input inputmode="decimal" value="${esc(v)}" onchange="setM('${k}',this.value,1)">`;
- let h=checksHtml()+`<div class="sec">🛡️ التأمين</div><div class="card"><label>تاريخ انتهاء التأمين</label><input type="date" value="${M.ins}" onchange="setM('ins',this.value)"><label>ثمن التأمين فالعام (DH)</label>${ni('insCost',M.insCost)}<div style="margin-top:8px">${badge(daysUntil(M.ins),15)}</div></div>
+ let h=creditsHtml()+checksHtml()+`<div class="sec">🛡️ التأمين</div><div class="card"><label>تاريخ انتهاء التأمين</label><input type="date" value="${M.ins}" onchange="setM('ins',this.value)"><label>ثمن التأمين فالعام (DH)</label>${ni('insCost',M.insCost)}<div style="margin-top:8px">${badge(daysUntil(M.ins),15)}</div></div>
  <div class="sec">🔍 الفيزيت التقنية</div><div class="card"><label>تاريخ انتهاء الفيزيت</label><input type="date" value="${M.vt}" onchange="setM('vt',this.value)"><label>ثمن الفيزيت فالعام (DH)</label>${ni('vtCost',M.vtCost)}<div style="margin-top:8px">${badge(daysUntil(M.vt),30)}</div></div>
  <div class="sec">📅 التذكير فالكاليندري</div><div class="card"><div class="muted">كيزيد التأمين والفيزيت والأقساط فالكاليندري ديال الآيفون، مع تنبيه قبل 7 أيام وقبل نهار. عاودها ملي تبدل شي تاريخ.</div><button class="btn dark" onclick="addCal()">📅 زيد للكاليندري</button><button class="btn ghost" onclick="addCal(1)">📤 صيفط ملف الكاليندري (.ics)</button></div>
  ${tiresHtml()}${S.ev.on?'':`<div class="sec">🛢️ الفيدانج</div><div class="card">
@@ -317,7 +317,6 @@ function vMaint(){const M=S.maint,rem=num(M.oilLast)+num(M.oilEvery)-num(M.km),i
   <div class="row"><span>تاريخ آخر فيدانج</span><b>${fd(M.oilDate)}</b></div>
   <div class="muted">الكونتور كيتزاد بوحدو ملي كتسجل نهار جديد.</div>
   <button class="btn dark" onclick="oilDone()">✅ درت الفيدانج اليوم</button></div>`}
- ${creditsHtml()}
  <div class="sec">📌 مصاريف ثابتة كل شهر</div><div class="card">${S.fixed.length?S.fixed.map(f=>`<div class="row"><span>${esc(f.n)} <span class="muted">من ${fym(f.from||'')}</span></span><span>${money(f.a)} <button class="btn sm red" onclick="delFixed('${f.id}')">✕</button></span></div>`).join(''):'<div class="muted">ماكاين حتى مصروف ثابت.</div>'}
   <div class="grid2"><div><label>البيان</label><input id="fx_n" placeholder="مثلا: الغريمة"></div><div><label>المبلغ الشهري</label><input id="fx_a" inputmode="decimal"></div></div>
   <label>كيبدا من شهر</label><select id="fx_f">${monthOpts(ymOf(todayIso()))}<option value="${nextYm(ymOf(todayIso()))}">${nextYm(ymOf(todayIso())).slice(5)}/${nextYm(ymOf(todayIso())).slice(0,4)}</option></select>
