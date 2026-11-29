@@ -145,17 +145,19 @@ const isWork=s=>!!s&&!String(s).includes('عطلة');
 const whenTxt=n=>n===0?'اليوم':n===1?'غدا':'فـ '+n+' يوم';
 
 function defChecks(){return[
- {id:'tirep',n:'🛞 ضغط الرويضات',days:15,note:'القدام 2.4 بار · اللور 2.5 بار. الطوموبيل الكهربائية ثقيلة، والضغط الناقص كياكل الباطري.'},
- {id:'coolant',n:'🧪 مستوى سائل التبريد',days:30,note:'فالدبة ديال الفرونك: خاصو يكون بين MIN و MAX. ما تحلش الغطا والطوموبيل سخونة. إلا نقص بزاف، كاين تسريب.'},
- {id:'washer',n:'💦 سائل غسيل الزجاج',days:30,note:'الغطا الأزرق. عمرو عادي.'},
+ {id:'tirep',n:'🛞 ضغط الرويضات',km:1500,note:'القدام 2.4 بار · اللور 2.5 بار. الطوموبيل الكهربائية ثقيلة، والضغط الناقص كياكل الباطري.'},
+ {id:'coolant',n:'🧪 مستوى سائل التبريد',km:3000,note:'فالدبة ديال الفرونك: خاصو يكون بين MIN و MAX. ما تحلش الغطا والطوموبيل سخونة. إلا نقص بزاف، كاين تسريب.'},
+ {id:'washer',n:'💦 سائل غسيل الزجاج',km:3000,note:'الغطا الأزرق. عمرو عادي.'},
  {id:'cabin',n:'🌬️ فلتر المكيف',km:12000,note:'رخيص وساهل، وكيحسن البرودة.'},
  {id:'rotate',n:'🔄 تدوير الرويضات',km:12000,note:'بدل القدامين مع اللورانيين باش ياكلو بالتساوي.'},
  {id:'pads',n:'🛑 صفائح الفرامل',km:35000,note:'شوف السماكة. بفضل الفرملة الاسترجاعية كيعيشو أكثر من الديزل.'},
- {id:'bfluid',n:'🧴 سائل الفرامل (DOT4)',km:50000,days:730,note:'كيتبدل كل سنتين ولا 40-60 ألف كم.'},
+ {id:'bfluid',n:'🧴 سائل الفرامل (DOT4)',km:40000,note:'كيتبدل كل 40 ألف كم (ولا سنتين إلا كنتي ما كتدربش بزاف).'},
  {id:'coolchg',n:'🧊 تبديل سائل تبريد الباطري',km:90000,note:'فالدار المعتمدة، بسائل خاص بالكهربائية (Low Conductivity).'},
- {id:'batt12',n:'🔋 باطري 12V',days:900,note:'كتبدل كل 2-3 سنين. ملي تضعف كيبان تنبيه فالشاشة.'}]}
-function defaults(){return{v:1,settings:{name:'GEELY 739',plate:'',logo:'',pin:'',drivers:['حسن','محمد'],shifts:[{n:'نص يوم صباح',r:200},{n:'يوم كامل',r:300},{n:'نص يوم مساء',r:150},{n:'يوم الأحد',r:250},{n:'يوم عطلة',r:0},{n:'عطب (en panne)',r:0}],cons:5.7,price:15.38},days:[],losses:[],fixed:[],advances:[],ev:{on:true,from:'2000-01-01',model:'GEELY EX2',price:172583.33,subsidy:0,battery:39.4,tariff:1.66,refCons:6,refPrice:15.07,range:325,freeFast:1,fastMax:3,batWarranty:'8 سنين / 200,000 كم',expCons:'15.2',dailyKm:'180-280',motorWarranty:'6 سنين / 200,000 كم'},maint:{ins:'',vt:'',oilLast:0,oilDate:'',km:0,oilEvery:10000,oilType:'فيدانج عادي',insCost:0,vtCost:0,instStart:'',instCount:0,instAmt:0,tireKm:0,tireDate:'',tireEvery:40000},checks:defChecks(),charge:{soc:'',km:'',done:'',last100:''},lastBackup:''}}
-function norm(o){const d=defaults();o=o||{};o.settings=Object.assign(d.settings,o.settings||{});o.maint=Object.assign(d.maint,o.maint||{});o.ev=Object.assign(d.ev,o.ev||{});o.charge=Object.assign(d.charge,o.charge||{});if(!Array.isArray(o.checks))o.checks=[];defChecks().forEach(c=>{const e=o.checks.find(x=>x.id===c.id);if(!e)o.checks.push(c);else{e.n=c.n;e.note=c.note;if(c.km&&!e.km)e.km=c.km;if(c.days&&!e.days)e.days=c.days}});if(!o.settings.shifts.some(x=>x.n.includes('عطب')))o.settings.shifts.push({n:'عطب (en panne)',r:0});['days','losses','fixed','advances'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});o.lastBackup=o.lastBackup||'';return o}
+ {id:'batt12',n:'🔋 باطري 12V',km:60000,note:'شوفها وبدلها إلا ضعفات. ملي تضعف كيبان تنبيه فالشاشة.'}]}
+function defaults(){return{v:1,settings:{name:'GEELY 739',plate:'',logo:'',pin:'',drivers:['حسن','محمد'],shifts:[{n:'نص يوم صباح',r:200},{n:'يوم كامل',r:300},{n:'نص يوم مساء',r:150},{n:'يوم الأحد',r:250},{n:'يوم عطلة',r:0},{n:'عطب (en panne)',r:0}],cons:5.7,price:15.38},days:[],losses:[],fixed:[],advances:[],ev:{on:true,from:'2000-01-01',model:'GEELY EX2',price:172583.33,subsidy:0,battery:39.4,tariff:1.66,refCons:6,refPrice:15.07,range:325,freeFast:1,fastMax:3,batWarranty:'8 سنين / 200,000 كم',expCons:'15.2',dailyKm:'180-280',motorWarranty:'6 سنين / 200,000 كم'},maint:{ins:'',vt:'',oilLast:0,oilDate:'',km:0,oilEvery:10000,oilType:'فيدانج عادي',insCost:0,vtCost:0,instStart:'',instCount:0,instAmt:0,tireKm:0,tireDate:'',tireEvery:40000},credits:[],checks:defChecks(),charge:{soc:'',km:'',done:'',last100:''},lastBackup:''}}
+function norm(o){const d=defaults();o=o||{};o.settings=Object.assign(d.settings,o.settings||{});o.maint=Object.assign(d.maint,o.maint||{});o.ev=Object.assign(d.ev,o.ev||{});o.charge=Object.assign(d.charge,o.charge||{});if(!Array.isArray(o.credits))o.credits=[];
+ o.credits.forEach(c=>{if(!Array.isArray(c.sched))c.sched=[]});
+ if(!o.creditsV){const M=o.maint||{};if(M.instStart&&num(M.instCount)>0&&num(M.instAmt)>0&&!o.credits.length){const s0=pd(M.instStart),sc=[];for(let i=0;i<num(M.instCount);i++){const d=new Date(s0.getFullYear(),s0.getMonth()+i,s0.getDate());sc.push({id:uid()+i,due:iso(d),amount:num(M.instAmt),paidAmt:0,paidDate:''})}o.credits.push({id:uid(),name:'كريدي الطوموبيل',sched:sc})}o.creditsV=1}if(!Array.isArray(o.checks))o.checks=[];defChecks().forEach(c=>{const e=o.checks.find(x=>x.id===c.id);if(!e)o.checks.push(c);else{e.n=c.n;e.note=c.note;if(o.checksV!==2){e.km=c.km;delete e.days}else{if(c.km&&!e.km)e.km=c.km}}});o.checksV=2;if(!o.settings.shifts.some(x=>x.n.includes('عطب')))o.settings.shifts.push({n:'عطب (en panne)',r:0});['days','losses','fixed','advances'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});o.lastBackup=o.lastBackup||'';return o}
 function seed(){
  const s=defaults(),M='محمد',H='الحسين',E='نص يوم مساء',Sb='نص يوم صباح',K='يوم كامل',A='يوم الأحد',O='يوم عطلة',R={[Sb]:200,[K]:300,[E]:150,[A]:250,[O]:0};
  const rows=[[127,6.11,15.07,116.94,402,15,'lavage+police',E,Sb],[121,6.40,15.07,116.70,398,10,'lavage',E,Sb],[148,5.81,15.07,129.15,372,5,'police',E,Sb],[157,5.81,15.07,137.03,487.5,0,'matar lil+livraison dacia',K,O],[72,5.81,15.07,63.04,220,0,'matar sba7',E,O],[95,5.81,15.07,83.27,259,0,'4 livraison ( logan+sandero+clio) dacia abdeltif',A,O],[240,5.81,15.07,210.14,807,20,'15 lavage + 5 police',K,O],[106,6.11,15.07,97.14,389,10,'Lavage',E,Sb],[56,8.34,15.07,70.01,222,0,'',E,Sb],[0,6.11,15.07,0,0,0,'',E,Sb],[105,5.67,15.04,89.37,383,0,'',E,Sb],[239,5.67,15.04,203.81,800,0,'',K,O],[94,5.67,15.04,80.07,330,5,'Police',A,O],[225,5.67,15.04,191.45,691,20,'Police lavage',K,O],[0,6.11,15.04,0,0,0,'',O,K],[141,5.33,15.38,115.18,411,10,'Lavage',E,Sb],[170,5.85,15.38,153.13,595,32,'Lavage + taxi batoir',E,Sb],[115,5.70,15.38,100.82,487,0,'',E,Sb],[131,5.70,15.38,114.84,564,5,'Police',K,O],[102,5.70,15.38,88.98,488,10,'lavage',A,O]];
@@ -180,7 +182,15 @@ function lastDay(){return S.days.slice().sort((a,b)=>a.date.localeCompare(b.date
 function firstDate(){return S.days.reduce((m,d)=>!m||d.date<m?d.date:m,'')}
 function monthsRange(){let first=ymOf(todayIso()),last=first;[...S.days,...S.losses].forEach(x=>{if(!x.date)return;const m=ymOf(x.date);if(m<first)first=m;if(m>last)last=m});const out=[];let m=first;while(m<=last){out.push(m);m=nextYm(m)}return out}
 function instFor(m){const M=S.maint;if(!M.instStart||!(num(M.instCount)>0)||!(num(M.instAmt)>0))return 0;const s=ymOf(M.instStart);let e=s;for(let i=1;i<num(M.instCount);i++)e=nextYm(e);return m>=s&&m<=e?num(M.instAmt):0}
-function fixedFor(m){return S.fixed.filter(f=>!f.from||f.from<=m).reduce((s,f)=>s+num(f.a),0)+instFor(m)}
+function fixedFor(m){return S.fixed.filter(f=>!f.from||f.from<=m).reduce((s,f)=>s+num(f.a),0)+creditFor(m)}
+const iRest=r=>Math.max(0,num(r.amount)-num(r.paidAmt));
+const cTotal=c=>c.sched.reduce((s,r)=>s+num(r.amount),0);
+const cPaid=c=>c.sched.reduce((s,r)=>s+num(r.paidAmt),0);
+const cRest=c=>Math.max(0,cTotal(c)-cPaid(c));
+const cDone=c=>cRest(c)<=0.009;
+function creditFor(m){let t=0;S.credits.forEach(c=>c.sched.forEach(r=>{if(r.due&&ymOf(r.due)===m)t+=num(r.amount)}));return t}
+function creditDue(){const out=[];S.credits.forEach(c=>c.sched.forEach(r=>{if(iRest(r)>0.009&&r.due)out.push({c,r,d:daysUntil(r.due)})}));return out.sort((a,b)=>a.d-b.d)}
+function nextInst(c){return c.sched.filter(r=>iRest(r)>0.009&&r.due).sort((a,b)=>a.due.localeCompare(b.due))[0]||null}
 function periodMonths(p){const all=monthsRange(),cur=ymOf(todayIso());if(p==='all')return all.filter(m=>m<=cur);if(p.startsWith('y:'))return all.filter(m=>m.startsWith(p.slice(2))&&m<=cur);return[p.slice(2)]}
 function agg(ms){const set=new Set(ms),a={ros:0,fuel:0,exp:0,rec:0,km:0,kwh:0,free:0,fkwh:0,save:0,evKm:0,baqi:{},rosBy:{},work:{},loss:0,n:0};
  S.days.forEach(d=>{if(!set.has(ymOf(d.date)))return;const c=calc(d);a.n++;a.ros+=c.ros;a.fuel+=num(d.fuel);a.exp+=c.expT;a.rec+=num(d.rec);a.km+=num(d.km);if(d.ev){a.kwh+=num(d.kwh)+num(d.fkwh);if(d.free){a.free++;a.fkwh+=num(d.fkwh)}a.save+=num(d.dieselEq)-num(d.fuel);a.evKm+=num(d.km)}
@@ -212,7 +222,7 @@ function alertsList(){const M=S.maint,L=[];
  const ins=daysUntil(M.ins);if(ins!==null){if(ins<0)L.push(['bad','🛡️','التأمين سالا هادي '+(-ins)+' يوم ('+fd(M.ins)+')',"go('maint')"]);else if(ins<=15)L.push([ins<=3?'bad':'warn','🛡️','التأمين غادي يسالي '+whenTxt(ins)+' ('+fd(M.ins)+')',"go('maint')"])}
  const vt=daysUntil(M.vt);if(vt!==null){if(vt<0)L.push(['bad','🔍','الفيزيت سالات هادي '+(-vt)+' يوم',"go('maint')"]);else if(vt<=30)L.push([vt<=5?'bad':'warn','🔍','الفيزيت غادي تسالي '+whenTxt(vt)+' ('+fd(M.vt)+')',"go('maint')"])}
  if(!S.ev.on&&num(M.oilLast)>0){const rem=num(M.oilLast)+num(M.oilEvery)-num(M.km);if(rem<=0)L.push(['bad','🛢️','الفيدانج فات بـ '+km(-rem),"go('maint')"]);else if(rem<=1000)L.push(['warn','🛢️','باقي '+km(rem)+' للفيدانج',"go('maint')"])}
- const ii=instInfo();if(ii&&ii.next&&num(M.instAmt)>0){const n=daysUntil(ii.next);if(n<=5)L.push(['warn','💳','القسط ديال '+money(M.instAmt)+' '+whenTxt(n),"go('maint')"])}
+ creditDue().filter(x=>x.d<=3).forEach(x=>L.push([x.d<0?'bad':'warn','💳',esc(x.c.name)+' — قسط '+money(iRest(x.r))+' '+whenTxt(x.d),"go('maint')",`<button class="btn sm" style="background:#fff;border:1px solid rgba(0,0,0,.12);white-space:nowrap" onclick="event.stopPropagation();payInst('${x.c.id}','${x.r.id}',1)">✔️ خلصت</button>`]));
  const t0=new Date();t0.setDate(t0.getDate()-7);S.days.filter(d=>pd(d.date)>=t0&&fuelOdd(d)).forEach(d=>{const md=consMed(!!d.ev);L.push(['warn',d.ev?'⚡':'⛽',(d.ev?'الكهرباء':'المازوط')+' غريب نهار '+fd(d.date)+': <span class="num">'+num(d.cons).toFixed(2)+'</span> '+(d.ev?'kWh':'L')+'/100 (العادة <span class="num">'+md.toFixed(2)+'</span>)',`openDay('${d.id}')`])});
  if(num(M.tireKm)>0){const tr=num(M.tireKm)+num(M.tireEvery)-num(M.km);if(tr<=0)L.push(['bad','🛞','الإطارات فاتو الوقت بـ '+km(-tr),"go('maint')"]);else if(tr<=1500)L.push(['warn','🛞','باقي '+km(tr)+' لتبديل الإطارات',"go('maint')"])}
  const ab=advBal();Object.keys(ab).forEach(n=>{if(ab[n]>0)L.push(['warn','💵',esc(n)+' عليه '+money(ab[n])+' سلف',"UI.lt='a';go('loss')"])});
@@ -307,9 +317,7 @@ function vMaint(){const M=S.maint,rem=num(M.oilLast)+num(M.oilEvery)-num(M.km),i
   <div class="row"><span>تاريخ آخر فيدانج</span><b>${fd(M.oilDate)}</b></div>
   <div class="muted">الكونتور كيتزاد بوحدو ملي كتسجل نهار جديد.</div>
   <button class="btn dark" onclick="oilDone()">✅ درت الفيدانج اليوم</button></div>`}
- <div class="sec">💳 الأقساط</div><div class="card">
-  <div class="grid3"><div><label>تاريخ البداية</label><input type="date" value="${M.instStart}" onchange="setM('instStart',this.value)"></div><div><label>عدد الأقساط</label>${ni('instCount',M.instCount)}</div><div><label>القسط الشهري</label>${ni('instAmt',M.instAmt)}</div></div>
-  ${ii?`<div class="row" style="margin-top:8px"><span>أقساط فاتت</span><b>${ii.paid} / ${ii.count}</b></div><div class="row"><span>المبلغ الباقي</span><b>${money(ii.rest)}</b></div><div class="row"><span>القسط الجاي</span><b>${ii.next?fd(ii.next):'✅ تخلصو كاملين'}</b></div><div class="row"><span>نهاية الأقساط</span><b>${fd(ii.end)}</b></div>`:'<div class="muted" style="margin-top:8px">ماكاين حتى قسط. عمر الخانات إلا كان عندك كريدي.</div>'}</div>
+ ${creditsHtml()}
  <div class="sec">📌 مصاريف ثابتة كل شهر</div><div class="card">${S.fixed.length?S.fixed.map(f=>`<div class="row"><span>${esc(f.n)} <span class="muted">من ${fym(f.from||'')}</span></span><span>${money(f.a)} <button class="btn sm red" onclick="delFixed('${f.id}')">✕</button></span></div>`).join(''):'<div class="muted">ماكاين حتى مصروف ثابت.</div>'}
   <div class="grid2"><div><label>البيان</label><input id="fx_n" placeholder="مثلا: الغريمة"></div><div><label>المبلغ الشهري</label><input id="fx_a" inputmode="decimal"></div></div>
   <label>كيبدا من شهر</label><select id="fx_f">${monthOpts(ymOf(todayIso()))}<option value="${nextYm(ymOf(todayIso()))}">${nextYm(ymOf(todayIso())).slice(5)}/${nextYm(ymOf(todayIso())).slice(0,4)}</option></select>
@@ -438,6 +446,63 @@ function evSettings(){const e=S.ev,ti=(k,l,n)=>`<div><label>${l}</label><input $
 function evOn(){const d=prompt('من أي نهار بديتي بالكهربائي؟ (مثلا 2026-10-15)',todayIso());if(!d)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return alert('كتب التاريخ بهاد الشكل: 2026-10-15');const k=prompt('شحال فالكونتور ديال الطوموبيل الجديدة؟ (كم)','0');if(k===null)return;
  S.ev.on=true;S.ev.from=d;S.maint.km=num(k);S.maint.tireKm=num(k);S.maint.tireDate=d;save();render();alert('⚡ مبروك! من '+d+' الأيام كيتسجلو بالكهرباء. ما تنساش تبدل تاريخ التأمين والفيزيت ديال الطوموبيل الجديدة فالصيانة.')}
 function evOff(){if(!confirm('نطفيو الكهربائي؟ الأيام لي تسجلو بالكهرباء كيبقاو.'))return;S.ev.on=false;save();render()}
+// ---------- credits (الكريدي والأقساط) ----------
+function creditsHtml(){const all=S.credits,tot=all.reduce((s,c)=>s+cRest(c),0);
+ let h=`<div class="sec">💳 الكريدي والأقساط</div>`;
+ if(!all.length)h+=`<div class="card muted">ماكاين حتى كريدي. ضغط لتحت باش تزيد الكريدي ديال الطوموبيل ولا أي قسط آخر.</div>`;
+ else h+=`<div class="stat" style="margin-bottom:10px"><div class="v neg">${money(tot)}</div><div class="l">الباقي عليك من كاع الأقساط</div></div>`;
+ h+=all.map(c=>{const nx=nextInst(c),d=nx?daysUntil(nx.due):null,t=cTotal(c),done=cDone(c),paidN=c.sched.filter(r=>iRest(r)<=0.009).length;
+  return `<div class="card"><div class="row" style="border:0;padding-bottom:4px"><b>${esc(c.name)}</b><b class="${done?'pos':'neg'}">${done?'✅ تخلص':money(cRest(c))}</b></div>
+  <div style="height:8px;background:#e7eaee;border-radius:5px;overflow:hidden;margin:6px 0"><div style="height:100%;width:${t?Math.min(100,cPaid(c)/t*100):0}%;background:var(--green)"></div></div>
+  <div class="muted">المجموع ${fmtN(t)} · تخلص ${fmtN(cPaid(c))} · ${paidN}/${c.sched.length} أقساط${!done&&nx?' · الجاي '+fd(nx.due)+' ('+whenTxt(d)+')':''}</div>
+  <div class="row" style="border:0;padding-bottom:0;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:6px">${!done&&nx?`<button class="btn sm dark" onclick="payInst('${c.id}','${nx.id}',1)">✔️ خلصت ${fmtN(iRest(nx))}</button>`:''}<button class="btn sm ghost" onclick="openCredit('${c.id}')">📋 الأقساط كاملة</button></div></div>`}).join('');
+ h+=`<button class="btn ghost" onclick="newCredit()">＋ زيد كريدي / أقساط</button>`;
+ return h}
+function newCredit(){modal(`<button class="x2" onclick="closeModal()">✕</button><h2>كريدي جديد</h2>
+ <label>البيان</label><input id="c_name" placeholder="مثلا: كريدي الطوموبيل, Wafasalaf…">
+ <div class="grid2"><div><label>المبلغ الكامل (DH)</label><input id="c_amt" inputmode="decimal"></div><div><label>عدد الأقساط</label><input id="c_cnt" inputmode="numeric" value="60"></div></div>
+ <div class="grid2"><div><label>القسط الشهري (DH)</label><input id="c_mon" inputmode="decimal" placeholder="أوتوماتيك"></div><div><label>أول أجل</label><input type="date" id="c_due" value="${todayIso()}"></div></div>
+ <div class="muted" style="margin-top:6px">إلا عمرتي القسط الشهري، كيتحسب بيه. وإلا كيتقسم المبلغ الكامل على عدد الأقساط.</div>
+ <button class="btn dark" onclick="saveCredit()">صاوب الجدول</button>`)}
+function saveCredit(){const n=$('#c_name').value.trim(),amt=num($('#c_amt').value),cnt=Math.max(1,Math.round(num($('#c_cnt').value))||1),mon=num($('#c_mon').value),due=$('#c_due').value;
+ if(!n)return alert('كتب البيان');if(!amt&&!mon)return alert('كتب المبلغ الكامل ولا القسط الشهري');if(!due)return alert('ختار أول أجل');
+ const m=mon||r2(amt/cnt),tot=amt||r2(m*cnt),s0=pd(due),sc=[];
+ for(let i=0;i<cnt;i++){const d=new Date(s0.getFullYear(),s0.getMonth()+i,s0.getDate());sc.push({id:uid()+i,due:iso(d),amount:i===cnt-1?r2(tot-m*(cnt-1)):m,paidAmt:0,paidDate:''})}
+ const c={id:uid(),name:n,sched:sc};S.credits.push(c);save();closeModal();render();toast('تزاد ✅');openCredit(c.id)}
+function openCredit(id){const c=S.credits.find(x=>x.id===id);if(!c)return;
+ modal(`<button class="x2" onclick="closeModal()">✕</button><h2>${esc(c.name)}</h2>
+ <div class="card"><div class="row"><span>المجموع</span><b>${money(cTotal(c))}</b></div><div class="row"><span>تخلص</span><b class="pos">${money(cPaid(c))}</b></div><div class="row"><span>الباقي</span><b class="${cDone(c)?'pos':'neg'}">${money(cRest(c))}</b></div></div>
+ <div class="sec">📆 الأقساط</div>
+ ${c.sched.map((r,i)=>{const rr=iRest(r),dd=daysUntil(r.due),paid=rr<=0.009;
+  return `<div class="card"><div class="row" style="border:0;padding-bottom:4px"><b>قسط ${i+1}/${c.sched.length} — ${money(r.amount)}</b><span class="${paid?'pos':dd<0?'neg':dd<=3?'amb':'muted'}">${paid?'✅ خالص '+fd(r.paidDate):fd(r.due)+' · '+whenTxt(dd)}</span></div>
+  ${!paid&&num(r.paidAmt)?`<div class="muted">تخلص منو ${fmtN(r.paidAmt)} · باقي ${fmtN(rr)}</div>`:''}
+  <div class="row" style="border:0;padding-bottom:0;gap:8px;justify-content:flex-start;flex-wrap:wrap">${paid?`<button class="btn sm ghost" onclick="unpayInst('${c.id}','${r.id}')">رجعها</button>`:`<button class="btn sm dark" onclick="payInst('${c.id}','${r.id}',1)">✔️ خلصت الكل</button><button class="btn sm ghost" onclick="payInst('${c.id}','${r.id}',0)">دفعة جزئية</button>`}<button class="btn sm ghost" onclick="editInst('${c.id}','${r.id}')">✏️ عدّل</button><button class="btn sm red" onclick="delInst('${c.id}','${r.id}')">🗑️</button></div></div>`}).join('')}
+ <button class="btn ghost" onclick="addInst('${c.id}')">＋ زيد قسط</button>
+ <button class="btn ghost" onclick="renameCredit('${c.id}')">✏️ بدل البيان</button>
+ <button class="btn red" onclick="delCredit('${c.id}')">مسح هاد الكريدي</button>`)}
+function payInst(cid,rid,full){const c=S.credits.find(x=>x.id===cid),r=c&&c.sched.find(x=>x.id===rid);if(!r)return;
+ if(full){r.paidAmt=num(r.amount);r.paidDate=todayIso()}
+ else{const v=prompt('شحال خلصتي دابا؟ (الباقي '+fmtN(iRest(r))+' DH)');if(v===null)return;const x=num(v);if(!x)return;r.paidAmt=num(r.paidAmt)+x;if(num(r.paidAmt)>=num(r.amount))r.paidDate=todayIso()}
+ save();if($('#modal').classList.contains('show'))openCredit(cid);render();toast('تسجل ✅')}
+function unpayInst(cid,rid){const c=S.credits.find(x=>x.id===cid),r=c&&c.sched.find(x=>x.id===rid);if(!r)return;if(!confirm('نرجعوها ماشي مخلصة؟'))return;r.paidAmt=0;r.paidDate='';save();openCredit(cid);render()}
+function editInst(cid,rid){const c=S.credits.find(x=>x.id===cid),r=c&&c.sched.find(x=>x.id===rid),i=c.sched.indexOf(r);
+ modal(`<button class="x2" onclick="openCredit('${cid}')">✕</button><h2>تعديل القسط ${i+1}/${c.sched.length}</h2>
+ <div class="grid2"><div><label>المبلغ (DH)</label><input id="i_amt" inputmode="decimal" value="${r.amount}"></div><div><label>تاريخ الأجل</label><input type="date" id="i_due" value="${r.due}"></div></div>
+ <label>تخلص منو (DH)</label><input id="i_paid" inputmode="decimal" value="${num(r.paidAmt)||''}" placeholder="0">
+ <button class="btn dark" onclick="saveInst('${cid}','${rid}')">حفظ</button>
+ <button class="btn red" onclick="delInst('${cid}','${rid}')">مسح هاد القسط</button>`)}
+function saveInst(cid,rid){const c=S.credits.find(x=>x.id===cid),r=c.sched.find(x=>x.id===rid),a=num($('#i_amt').value),d=$('#i_due').value,p=num($('#i_paid').value);
+ if(!a)return alert('كتب المبلغ');if(!d)return alert('ختار التاريخ');
+ r.amount=a;r.due=d;r.paidAmt=Math.min(p,a);r.paidDate=r.paidAmt>=a?(r.paidDate||todayIso()):'';
+ c.sched.sort((x,y)=>x.due.localeCompare(y.due));save();openCredit(cid);render();toast('تحفظ ✅')}
+function delInst(cid,rid){const c=S.credits.find(x=>x.id===cid);if(!c)return;if(c.sched.length<2)return alert('ما يمكنش تمسح الوحيد. مسح الكريدي كامل إلا بغيتي.');
+ if(!confirm('نمسحو هاد القسط؟'))return;c.sched=c.sched.filter(x=>x.id!==rid);save();openCredit(cid);render();toast('تمسح')}
+function addInst(cid){const c=S.credits.find(x=>x.id===cid),last=c.sched[c.sched.length-1];const a=prompt('المبلغ ديال القسط الجديد؟',last?last.amount:'');if(a===null)return;
+ let dflt=todayIso();if(last){const d0=pd(last.due);dflt=iso(new Date(d0.getFullYear(),d0.getMonth()+1,d0.getDate()))}
+ const d=prompt('تاريخ الأجل؟ (2027-05-01)',dflt);if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return alert('التاريخ ماشي صحيح');
+ c.sched.push({id:uid(),due:d,amount:num(a),paidAmt:0,paidDate:''});c.sched.sort((x,y)=>x.due.localeCompare(y.due));save();openCredit(cid);render();toast('تزاد ✅')}
+function renameCredit(cid){const c=S.credits.find(x=>x.id===cid);const n=prompt('البيان الجديد',c.name);if(n===null)return;const v=n.trim();if(!v)return;c.name=v;save();openCredit(cid);render();toast('تحفظ ✅')}
+function delCredit(cid){if(!confirm('نمسحو هاد الكريدي بأقساطو كاملين؟'))return;S.credits=S.credits.filter(x=>x.id!==cid);save();closeModal();render();toast('تمسح')}
 // ---------- plan de charge ----------
 function evCons(){const ds=S.days.filter(d=>d.ev&&num(d.km)>20).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
  const k=ds.reduce((x,d)=>x+num(d.km),0),e=ds.reduce((x,d)=>x+num(d.kwh)+num(d.fkwh),0);
@@ -485,7 +550,7 @@ function checksHtml(){return `<div class="sec">✅ المراقبة والصيا
 function icsText(){const M=S.maint,ev=[],nm=S.settings.name||'الطاكسي',st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  const add=(d,t,k)=>{if(!d)return;const a=d.replace(/-/g,''),n=pd(d);n.setDate(n.getDate()+1);ev.push(['BEGIN:VEVENT','UID:taxi-'+k+'-'+a+'@mbsimo95','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+iso(n).replace(/-/g,''),'SUMMARY:'+t,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t,'TRIGGER:-P7D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t,'TRIGGER:-PT15H','END:VALARM','END:VEVENT'].join('\r\n'))};
  add(M.ins,nm+': التأمين كيسالي','ins');add(M.vt,nm+': الفيزيت كتسالي','vt');
- const ii=instInfo();if(ii&&num(M.instAmt)>0){const s=pd(M.instStart),t=new Date();t.setHours(0,0,0,0);for(let i=0;i<ii.count;i++){const d=new Date(s.getFullYear(),s.getMonth()+i,s.getDate());if(d>=t)add(iso(d),nm+': القسط '+fmtN(M.instAmt)+' DH','inst'+i)}}
+ creditDue().forEach((x,i)=>{if(x.d>=0)add(x.r.due,nm+': '+x.c.name+' — قسط '+fmtN(iRest(x.r))+' DH','inst'+i)});
  return ev.length?['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TAXI//AR','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n'):''}
 function addCal(share){const t=icsText();if(!t)return alert('دخل تاريخ التأمين ولا الفيزيت أولا');const blob=new Blob([t],{type:'text/calendar;charset=utf-8'});
  if(share){try{const f=new File([blob],'taxi-rappels.ics',{type:'text/calendar'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}}
